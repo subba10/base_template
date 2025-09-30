@@ -1,0 +1,23 @@
+{
+"name": "FastAPI Pub/Sub Dev Environment (Bazel)",
+"dockerFile": "Dockerfile",
+
+// Use the default remote user defined in the Dockerfile
+"remoteUser": "vscode",
+
+// VS Code extensions to install automatically for development
+"extensions": [
+"ms-python.python",
+"bazelbuild.vscode-bazel"
+],
+
+// CRITICAL: This command runs once after the container is built, executing the scaffolding script.
+"postCreateCommand": "chmod +x /usr/local/bin/setup-service.sh && /usr/local/bin/setup-service.sh",
+
+// Local ports to automatically forward
+"forwardPorts": [8000, 8085], // 8000 for FastAPI, 8085 for Pub/Sub Emulator HTTP
+
+"settings": {
+"terminal.integrated.defaultProfile.linux": "bash"
+}
+}
